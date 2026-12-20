@@ -255,6 +255,137 @@ th.uf-th {
     align-items: flex-start;
   }
 }
+
+/* Ajuste de leitura e alinhamento */
+.menu a {
+  white-space: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  line-height: 1.35;
+}
+td {
+  overflow-wrap: anywhere;
+}
+th {
+  width: 90px;
+  min-width: 90px;
+}
+.foto button:focus-visible {
+  outline-offset: 3px;
+}
+
+/* Telas intermediárias */
+@media (max-width: 900px) {
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .menu li {
+    border-bottom: 1px solid #d6d6d6;
+  }
+  .menu a {
+    min-height: 40px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 650px) {
+  body {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .topbar {
+    padding: 10px 12px;
+    gap: 4px 10px;
+  }
+  .topbar > div:first-child {
+    flex: 1 1 100%;
+    overflow-wrap: anywhere;
+  }
+  .topbar .links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar .links a, .topbar .sep {
+    margin-left: 0;
+  }
+  .topbar .links a {
+    padding: 8px 0;
+  }
+  .menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .menu a {
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 9px 8px;
+    min-height: 44px;
+  }
+  main {
+    width: auto;
+    max-width: none;
+    margin: 14px 10px 30px;
+  }
+  .card {
+    padding: 6px;
+  }
+  .ficha-superior {
+    gap: 8px;
+  }
+  .foto {
+    margin: 0;
+    padding: 4px 0 8px;
+  }
+  .foto button {
+    width: 116px;
+    height: 128px;
+  }
+  .card table,
+  .card tbody {
+    display: block;
+    width: 100%;
+  }
+  .card tr {
+    display: grid;
+    grid-template-columns: minmax(86px, 29%) minmax(0, 1fr);
+  }
+  .card th,
+  .card td {
+    display: flex;
+    align-items: center;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 35px;
+    padding: 8px 7px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .card th {
+    font-size: 11px;
+  }
+  .card > table tr:nth-child(6) {
+    grid-template-columns: minmax(86px, 29%) minmax(0, 1fr) 34px 38px;
+  }
+  .card > table .uf-th {
+    width: auto;
+    min-width: 0;
+  }
+  .pendencias {
+    margin-top: 18px;
+  }
+  .pendencias h2 {
+    padding: 10px;
+  }
+  .pendencias p {
+    padding: 18px 12px;
+    font-size: 12px;
+  }
+}
+
 </style>
 </head>
 
