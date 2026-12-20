@@ -1,46 +1,68 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Área acadêmica | Protótipo</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Área acadêmica | Demonstração</title>
 <style>
-:root{--ink:#142c36;--muted:#61767e;--accent:#116b66;--bg:#edf5f3;--line:#dce8e4}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-header{background:#103c3b;color:white;padding:18px max(24px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header strong{font-size:19px}#clock{font-size:13px;color:#d8eeeb;font-variant-numeric:tabular-nums}
-main{max-width:1050px;padding:24px;margin:auto}
-.notice{background:#fff5dc;border:1px solid #efdbab;border-radius:10px;padding:14px 18px;color:#73520b;font-size:13px}
-.profile{margin-top:20px;display:flex;gap:24px;align-items:center;background:white;border:1px solid var(--line);border-radius:16px;padding:24px}
-.avatar{width:100px;height:100px;border-radius:50%;background:#d8eeeb;color:var(--accent);display:grid;place-items:center;font-size:30px;overflow:hidden;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}h1{font-size:26px;margin:0 0 4px}p{margin:0;color:var(--muted)}
-button{margin-top:10px;border:1px solid var(--accent);background:white;color:var(--accent);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}button:focus-visible{outline:3px solid #8cd4cc}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}
-h2{font-size:18px;margin:0 0 14px;color:var(--accent)}dl{margin:0}dl div{display:grid;grid-template-columns:42% 1fr;gap:10px;border-top:1px solid var(--line);padding:12px 0}dt{color:var(--muted)}dd{font-weight:600;margin:0;overflow-wrap:anywhere}
-footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}
-@media(max-width:650px){main{padding:16px}.grid{grid-template-columns:1fr}.profile{gap:14px;padding:18px}.avatar{width:72px;height:72px}h1{font-size:20px}}
+:root{--dark:#193d3c;--accent:#14665f;--line:#d9e4df;--muted:#60716d;--bg:#f2f6f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#263b37;font:13px/1.45 system-ui,Arial,sans-serif}
+header{background:var(--dark);color:white;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header strong{font-size:15px}#clock{font-variant-numeric:tabular-nums;font-size:12px;color:#e0eeeb}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;background:white;border-bottom:1px solid var(--line);padding:8px 12px}
+nav a{color:var(--accent);text-decoration:none;padding:6px 12px;border-radius:5px;font-weight:600}nav a:hover,nav a:focus-visible{background:#e6f2ed}
+main{width:min(100% - 28px,740px);margin:24px auto 40px}
+.notice{padding:9px 12px;background:#fff6df;color:#75581c;border:1px solid #ecd8a3;border-radius:6px;font-size:12px;margin-bottom:14px}
+.card{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+h1,h2{margin:0;font-size:14px;color:var(--dark)}.card-title{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.body{padding:10px 16px 14px}.top{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:16px;align-items:start}
+dl{margin:0}.field{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center}
+dt{font-size:12px;color:var(--muted);font-weight:600}dd{margin:0;overflow-wrap:anywhere;font-weight:500}
+.photo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0}
+.avatar{display:grid;place-items:center;background:#e8efed;border:1px solid var(--line);color:var(--accent);width:100px;height:104px;border-radius:12px;overflow:hidden;font-size:30px;font-weight:700}.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+button{border:1px solid #a7c3bb;background:white;color:var(--dark);font:inherit;padding:6px 9px;border-radius:6px;cursor:pointer}button:hover{background:#e8f2ef}
+button:focus-visible,a:focus-visible{outline:2px solid #267e71;outline-offset:2px}.group{margin-top:14px;color:var(--accent);font-size:12px;font-weight:700}
+.address{display:grid;grid-template-columns:1fr 110px;gap:12px}.address .uf{grid-template-columns:25px 1fr}
+.pending{margin-top:16px}.pending p{margin:0;padding:16px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;padding:0 12px 24px}
+@media(max-width:520px){header{padding:12px 16px}.top{grid-template-columns:1fr}.photo{grid-row:1}.field{grid-template-columns:102px 1fr;gap:8px}.address{grid-template-columns:1fr 68px;gap:6px}.address .uf{grid-template-columns:20px 1fr}.body{padding:10px 12px}}
 </style>
 </head>
 <body>
-<header><strong>Área acadêmica</strong><div id="clock"></div></header>
+<header><strong>Área acadêmica · Demonstração</strong><span id="clock"></span></header>
+<nav aria-label="Navegação"><a href="#academico">Dados acadêmicos</a><a href="#cadastro">Cadastro pessoal</a><a href="#pendencias">Pendências</a></nav>
 <main>
-<div class="notice"><strong>Ambiente demonstrativo, não oficial.</strong> Dados fictícios apresentados apenas para teste de layout. Esta página não consulta registros acadêmicos nem comprova matrícula ou vínculo institucional.</div>
-<section class="profile" aria-label="Perfil demonstrativo"><div class="avatar" id="avatar">AD</div><div><h1>Aluno de demonstração</h1><p>Informações cadastrais e acadêmicas</p><button id="photoButton" type="button">Selecionar foto local</button><input hidden type="file" id="photo" accept="image/*"></div></section>
-<div class="grid">
-<section class="card"><h2>Dados acadêmicos ilustrativos</h2><dl><div><dt>Matrícula</dt><dd>00000000</dd></div><div><dt>Curso</dt><dd>Engenharia de Computação (exemplo)</dd></div><div><dt>Data de matrícula</dt><dd>17/06/2026</dd></div><div><dt>Período</dt><dd>10º (exemplo)</dd></div><div><dt>Situação</dt><dd>Dados de teste</dd></div><div><dt>Turno</dt><dd>Manhã (exemplo)</dd></div></dl></section>
-<section class="card"><h2>Dados pessoais ilustrativos</h2><dl><div><dt>Nome</dt><dd>Aluno de demonstração</dd></div><div><dt>Data de nascimento</dt><dd>Não informada</dd></div><div><dt>E-mail</dt><dd>aluno@example.com</dd></div><div><dt>Telefone</dt><dd>Não informado</dd></div><div><dt>Cidade</dt><dd>Não informada</dd></div></dl></section>
-<section class="card"><h2>Pendências</h2><p>Nenhum registro consultado. Ambiente sem integração acadêmica.</p></section>
+<div class="notice"><strong>Protótipo não oficial.</strong> Informações fictícias para teste de interface; não comprova vínculo acadêmico.</div>
+<section class="card" id="academico">
+<h1 class="card-title">Informações cadastrais</h1>
+<div class="body">
+<div class="top">
+<dl>
+<div class="field"><dt>Matrícula</dt><dd>00000000</dd></div>
+<div class="field"><dt>Nome</dt><dd>Aluno de demonstração</dd></div>
+<div class="field"><dt>Curso</dt><dd>Engenharia de Computação (exemplo)</dd></div>
+<div class="field"><dt>Período</dt><dd>10º (exemplo)</dd></div>
+<div class="field"><dt>Situação</dt><dd>Dados de teste</dd></div>
+<div class="field"><dt>Data de matrícula</dt><dd>17/06/2026</dd></div>
+</dl>
+<div class="photo"><div class="avatar" id="avatar">AD</div><button type="button" id="photoButton">Selecionar foto</button><input type="file" id="photo" accept="image/*" hidden></div>
 </div>
+<dl id="cadastro">
+<div class="field"><dt>Turno</dt><dd>Manhã (exemplo)</dd></div>
+<div class="field"><dt>Turma</dt><dd>DEMO</dd></div>
+<div class="field"><dt>Data de nascimento</dt><dd>Não informada</dd></div>
+<div class="field"><dt>E-mail</dt><dd>aluno@example.com</dd></div>
+<div class="field"><dt>Telefone</dt><dd>Não informado</dd></div>
+<div class="address"><div class="field"><dt>Cidade</dt><dd>Não informada</dd></div><div class="field uf"><dt>UF</dt><dd>—</dd></div></div>
+<div class="field"><dt>Endereço</dt><dd>Não informado</dd></div>
+<div class="field"><dt>Bairro</dt><dd>Não informado</dd></div>
+</dl>
+</div>
+</section>
+<section class="card pending" id="pendencias"><h2 class="card-title">Pendências</h2><p>Nenhum registro consultado. Ambiente sem integração acadêmica.</p></section>
 </main>
-<footer>Protótipo independente · Não é um portal oficial ou documento acadêmico.</footer>
+<footer>Protótipo independente · Não é um sistema oficial ou documento acadêmico.</footer>
 <script>
-const clock=document.getElementById('clock');
-function updateClock(){const now=new Date();clock.textContent='Acesso local: '+now.toLocaleDateString('pt-BR')+' às '+now.toLocaleTimeString('pt-BR',{hour12:false});}
-updateClock();setInterval(updateClock,1000);
-const photo=document.getElementById('photo');let photoUrl;
-document.getElementById('photoButton').addEventListener('click',()=>photo.click());
-photo.addEventListener('change',()=>{const file=photo.files[0];if(!file||!file.type.startsWith('image/'))return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=document.createElement('img');img.alt='Foto selecionada localmente';img.src=photoUrl;document.getElementById('avatar').replaceChildren(img);});
+const clock=document.getElementById('clock');function updateClock(){const now=new Date();clock.textContent='Acesso local: '+now.toLocaleDateString('pt-BR')+' às '+now.toLocaleTimeString('pt-BR',{hour12:false});}updateClock();setInterval(updateClock,1000);
+const photo=document.getElementById('photo');let photoUrl;document.getElementById('photoButton').addEventListener('click',()=>photo.click());photo.addEventListener('change',()=>{const file=photo.files[0];if(!file||!file.type.startsWith('image/'))return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=document.createElement('img');img.alt='Foto selecionada localmente';img.src=photoUrl;document.getElementById('avatar').replaceChildren(img);});
 </script>
 </body>
 </html>
